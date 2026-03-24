@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TASK//BOARD</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <header>
+    <div class="header-left">
+      <span class="logo">TASK<span class="slash">//</span>BOARD</span>
+      <span class="tagline">XAMPP · PHP · MySQL</span>
+    </div>
+    <div class="header-right">
+      <span class="count-label">TOTAL TASKS</span>
+      <span class="task-count" id="taskCount">00</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Task Panel -->
+    <section class="add-panel">
+      <div class="panel-label">NEW TASK</div>
+      <div class="input-row">
+        <div class="input-group">
+          <input type="text" id="taskTitle" placeholder="Task title..." maxlength="100" autocomplete="off"/>
+          <label class="char-hint" id="charHint">100</label>
+        </div>
+        <select id="taskPriority">
+          <option value="low">LOW</option>
+          <option value="medium" selected>MEDIUM</option>
+          <option value="high">HIGH</option>
+        </select>
+        <textarea id="taskNotes" placeholder="Optional notes..." rows="2" maxlength="300"></textarea>
+        <button class="btn-add" id="btnAdd" onclick="createTask()">
+          <span>+ ADD TASK</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">ALL</button>
+      <button class="filter-btn" data-filter="pending" onclick="setFilter(this,'pending')">PENDING</button>
+      <button class="filter-btn" data-filter="completed" onclick="setFilter(this,'completed')">DONE</button>
+      <div class="filter-sep"></div>
+      <button class="filter-btn priority-btn" data-priority="high" onclick="setPriority(this,'high')">HIGH</button>
+      <button class="filter-btn priority-btn" data-priority="medium" onclick="setPriority(this,'medium')">MED</button>
+      <button class="filter-btn priority-btn" data-priority="low" onclick="setPriority(this,'low')">LOW</button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Task List -->
+    <section class="task-list" id="taskList">
+      <div class="loading-state" id="loadingState">
+        <span class="loading-text">LOADING TASKS...</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-label">EDIT TASK</span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <input type="hidden" id="editId"/>
+      <div class="modal-body">
+        <div class="field-group">
+          <label>TITLE</label>
+          <input type="text" id="editTitle" maxlength="100"/>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label>PRIORITY</label>
+            <select id="editPriority">
+              <option value="low">LOW</option>
+              <option value="medium">MEDIUM</option>
+              <option value="high">HIGH</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>STATUS</label>
+            <select id="editStatus">
+              <option value="pending">PENDING</option>
+              <option value="completed">COMPLETED</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label>NOTES</label>
+          <textarea id="editNotes" rows="3" maxlength="300"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">CANCEL</button>
+        <button class="btn-save" onclick="updateTask()">SAVE CHANGES</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
