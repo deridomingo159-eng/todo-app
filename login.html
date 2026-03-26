@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TASK//BOARD — Login</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo">TASK<span class="slash">//</span>BOARD</div>
+      <div class="auth-title">WELCOME BACK</div>
+      <div class="auth-sub">Sign in to your account</div>
+
+      <div class="auth-error" id="authError"></div>
+
+      <div class="field-group">
+        <label>USERNAME</label>
+        <input type="text" id="username" placeholder="Enter username..." autocomplete="off"/>
+      </div>
+
+      <div class="field-group">
+        <label>PASSWORD</label>
+        <div class="password-wrap">
+          <input type="password" id="password" placeholder="Enter password..."/>
+          <button class="toggle-pw" onclick="togglePw('password')">👁</button>
+        </div>
+      </div>
+
+      <button class="btn-auth" id="btnLogin" onclick="login()">
+        <span>SIGN IN</span>
+      </button>
+
+      <div class="auth-footer">
+        Don't have an account?
+        <a href="register.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+</body>
+</html>

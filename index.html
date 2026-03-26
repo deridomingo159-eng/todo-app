@@ -6,6 +6,7 @@
   <title>TASK//BOARD</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="auth.css"/>
 </head>
 <body>
 
@@ -17,13 +18,16 @@
       <span class="tagline">XAMPP · PHP · MySQL</span>
     </div>
     <div class="header-right">
-      <span class="count-label">TOTAL TASKS</span>
+      <div class="header-user">
+        <span class="user-badge" id="userBadge">USER</span>
+        <button class="btn-logout" onclick="logout()">LOGOUT</button>
+      </div>
+      <span class="count-label">TASKS</span>
       <span class="task-count" id="taskCount">00</span>
     </div>
   </header>
 
   <main>
-    <!-- Add Task Panel -->
     <section class="add-panel">
       <div class="panel-label">NEW TASK</div>
       <div class="input-row">
@@ -43,27 +47,23 @@
       </div>
     </section>
 
-    <!-- Filter Bar -->
     <div class="filter-bar">
-      <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">ALL</button>
-      <button class="filter-btn" data-filter="pending" onclick="setFilter(this,'pending')">PENDING</button>
-      <button class="filter-btn" data-filter="completed" onclick="setFilter(this,'completed')">DONE</button>
+      <button class="filter-btn active" onclick="setFilter(this,'all')">ALL</button>
+      <button class="filter-btn" onclick="setFilter(this,'pending')">PENDING</button>
+      <button class="filter-btn" onclick="setFilter(this,'completed')">DONE</button>
       <div class="filter-sep"></div>
-      <button class="filter-btn priority-btn" data-priority="high" onclick="setPriority(this,'high')">HIGH</button>
-      <button class="filter-btn priority-btn" data-priority="medium" onclick="setPriority(this,'medium')">MED</button>
-      <button class="filter-btn priority-btn" data-priority="low" onclick="setPriority(this,'low')">LOW</button>
+      <button class="filter-btn priority-btn" onclick="setPriority(this,'high')">HIGH</button>
+      <button class="filter-btn priority-btn" onclick="setPriority(this,'medium')">MED</button>
+      <button class="filter-btn priority-btn" onclick="setPriority(this,'low')">LOW</button>
     </div>
 
-    <!-- Toast -->
     <div class="toast" id="toast"></div>
 
-    <!-- Task List -->
     <section class="task-list" id="taskList">
       <div class="loading-state" id="loadingState">
         <span class="loading-text">LOADING TASKS...</span>
       </div>
     </section>
-
   </main>
 
   <!-- Edit Modal -->
@@ -108,6 +108,7 @@
     </div>
   </div>
 
+  <script src="auth.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

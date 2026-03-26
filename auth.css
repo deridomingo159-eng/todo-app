@@ -1,0 +1,191 @@
+/* ===== AUTH PAGES ===== */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  width: min(420px, 100%);
+  box-shadow: 0 8px 40px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.auth-logo {
+  font-family: var(--display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.auth-logo .slash { color: var(--accent); }
+
+.auth-title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--ink3);
+  text-align: center;
+  margin-top: -0.5rem;
+}
+
+.auth-sub {
+  font-size: 0.85rem;
+  color: var(--ink2);
+  text-align: center;
+  margin-top: -0.75rem;
+}
+
+.auth-error {
+  display: none;
+  background: rgba(200,75,47,0.1);
+  border: 1px solid rgba(200,75,47,0.3);
+  border-left: 3px solid var(--high);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--high);
+}
+.auth-error.show { display: block; }
+
+.auth-success {
+  display: none;
+  background: rgba(45,122,79,0.1);
+  border: 1px solid rgba(45,122,79,0.3);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  color: var(--green);
+}
+.auth-success.show { display: block; }
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.field-group label {
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--ink3);
+}
+.field-group input {
+  width: 100%;
+  font-family: var(--body);
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-group input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200,75,47,0.1);
+}
+
+.password-wrap {
+  position: relative;
+}
+.password-wrap input {
+  width: 100%;
+  padding-right: 3rem;
+}
+.toggle-pw {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  padding: 0;
+}
+.toggle-pw:hover { opacity: 1; }
+
+.btn-auth {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  padding: 0.9rem;
+  background: var(--accent);
+  color: #f0ebe3;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  box-shadow: 0 3px 12px rgba(200,75,47,0.3);
+  margin-top: 0.25rem;
+}
+.btn-auth:hover { background: #b5402a; box-shadow: 0 4px 16px rgba(200,75,47,0.4); }
+.btn-auth:active { transform: translateY(1px); }
+.btn-auth:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.auth-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--ink2);
+}
+.auth-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.auth-footer a:hover { text-decoration: underline; }
+
+/* ===== HEADER USER INFO ===== */
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.user-badge {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: #f0ebe3;
+  background: rgba(255,255,255,0.1);
+  padding: 0.3rem 0.75rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.btn-logout {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(200,75,47,0.5);
+  border-radius: 100px;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-logout:hover {
+  background: var(--accent);
+  color: #f0ebe3;
+  border-color: var(--accent);
+}
